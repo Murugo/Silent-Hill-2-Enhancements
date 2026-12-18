@@ -717,6 +717,7 @@ void PatchPrisonerTimer();
 void PatchPS2Flashlight();
 void PatchPS2NoiseFilter();
 void PatchPuzzleAlignmentFixes();
+void PatchPyramidHeadSfx();
 void PatchQuickSaveTweaks();
 void PatchQuickSaveCancelFix();
 void PatchRedCrossInCutscene();

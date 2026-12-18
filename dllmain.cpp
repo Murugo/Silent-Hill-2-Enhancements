@@ -898,6 +898,12 @@ void DelayedStart()
 	{
 		PatchWaterMoveSpeed();
 	}
+
+	// Adjust Pyramid Head SFX in after first encounter in the apartments stairwell
+	if (PyramidHeadSfx)
+	{
+		PatchPyramidHeadSfx();
+	}
 	
 	// Remove the "Now loading..." and "Press Return to continue." messages
 	if (DisableLoadingPressReturnMessages)

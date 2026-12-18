@@ -128,6 +128,7 @@
 	visit(PS2CameraSpeed, true) \
 	visit(PS2FlashlightBrightness, true) \
 	visit(PS2StyleNoiseFilter, true) \
+	visit(PyramidHeadSfx, true) \
 	visit(QuickSaveTweaks, true) \
 	visit(QuickSaveCancelFix, true) \
 	visit(RainParticles, true) \
@@ -299,6 +300,7 @@
 	visit(NormalFontHeight) \
 	visit(NormalFontWidth) \
 	visit(OldManCoinFix) \
+	visit(PyramidHeadSfx) \
 	visit(QuickSaveCancelFix) \
 	visit(ResX) \
 	visit(ResY) \

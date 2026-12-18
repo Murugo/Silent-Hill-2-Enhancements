@@ -231,6 +231,7 @@ copy /Y "$(ProjectDir)Resources\SH2EEsetup.exe" "$(TargetDir)" &gt;nul</Command>
     <ClCompile Include="Patches\MapArrowFix.cpp" />
     <ClCompile Include="Patches\PyramidHeadRotationFix.cpp" />
     <ClCompile Include="Patches\MariaCutsceneReplacement.cpp" />
+    <ClCompile Include="Patches\PyramidHeadSfx.cpp" />
     <ClCompile Include="Patches\RainParticles.cpp" />
     <ClCompile Include="Patches\ElevatorCursorColorFix.cpp" />
     <ClCompile Include="Patches\FlashlightReflection.cpp" />
