@@ -22,14 +22,17 @@
 
 // Variables for ASM
 void* jmpScrapeSfxReturnAddr = nullptr;
+void* jmpFootstepSfxReturnAddr = nullptr;
 
-bool IsPyramidHeadInWater(DWORD* en_data)
+int(*shPlaySoundDirNoStatus)(int sound_index, float volume, float* pos) = nullptr;
+
+bool EnableGreatKnifeScrapeSfx(DWORD* enData)
 {
     if (GetRoomID() != R_APT_W_STAIRCASE_N) return false;
     
-    const DWORD* scp = (DWORD*)*(en_data + 8);
+    const DWORD* scp = (DWORD*)*(enData + 8);
     const float yPos = *(float*)(scp + 8);
-    return yPos > -1500.0f;
+    return yPos <= -1000.0f;
 }
 
 __declspec(naked) void __stdcall ScrapeSfxASM()
@@ -37,10 +40,10 @@ __declspec(naked) void __stdcall ScrapeSfxASM()
     __asm
     {
         push esi
-        call IsPyramidHeadInWater
+        call EnableGreatKnifeScrapeSfx
         add esp, 0x04
         test al, al
-        jz ExitASM
+        jnz ExitASM
         pop edi
         ret
 
@@ -50,18 +53,69 @@ __declspec(naked) void __stdcall ScrapeSfxASM()
     }
 }
 
-// Silences knife scraping SFX when Pyramid Head enters the water in the apartments stairwell.
+bool EnableFootstepSfx(DWORD* enData, DWORD lastFrame)
+{
+    if (GetRoomID() != R_APT_W_STAIRCASE_N) return false;
+
+    // Check walk animation only
+    if (*((BYTE*)(enData) + 0x09) != 1) return false;
+
+    const DWORD* scp = (DWORD*)*(enData + 8);
+    const float yPos = *(float*)(scp + 8);
+    if (yPos <= -1500.0f || yPos > -650.0f)
+    {
+        return false;
+    }
+
+    const DWORD curFrame = *(enData + 5);
+    return (lastFrame < 0x7200 && curFrame >= 0x7200) || (lastFrame < 0x10500 && curFrame >= 0x10500);
+}
+
+__declspec(naked) void __stdcall FootstepSfxASM()
+{
+    __asm
+    {
+        add esp, 0x04
+        push edi
+        push esi
+        call EnableFootstepSfx
+        add esp, 0x08
+        test al, al
+        jz ExitASM
+
+        mov eax, dword ptr ds : [esi + 0x20]
+        add eax, 0x1C
+        push eax
+        push 0x3F800000
+        push 0x4978
+        mov eax, dword ptr ds : [shPlaySoundDirNoStatus]
+        call eax
+        add esp, 0x0C
+
+    ExitASM:
+        mov ax, word ptr ds : [esi + 0x0C]
+        jmp jmpFootstepSfxReturnAddr
+    }
+}
+
+// Silences knife scraping SFX and plays water footstep SFX when Pyramid Head enters the water in the
+// apartments stairwell.
 void PatchPyramidHeadSfx()
 {
-    constexpr BYTE ScrapeSfxSearchBytes[]{ 0x83, 0xC4, 0x04, 0x66, 0x85, 0xC0, 0xB9, 0xC0, 0x12, 0x00, 0x00 };
-    const DWORD ScrapeSfxInjectAddr = SearchAndGetAddresses(0x004BEEA8, 0x004BF158, 0x004BEA18, ScrapeSfxSearchBytes, sizeof(ScrapeSfxSearchBytes), 0x7F, __FUNCTION__);
-    if (!ScrapeSfxInjectAddr)
+    constexpr BYTE SearchBytes[]{ 0x83, 0xC4, 0x04, 0x66, 0x85, 0xC0, 0xB9, 0xC0, 0x12, 0x00, 0x00 };
+    const DWORD FootstepSfxInjectAddr = SearchAndGetAddresses(0x004BEEA8, 0x004BF158, 0x004BEA18, SearchBytes, sizeof(SearchBytes), -0x04, __FUNCTION__);
+    if (!FootstepSfxInjectAddr)
     {
         Logging::Log() << __FUNCTION__ << " Error: failed to find pointer address!";
         return;
     }
+    const DWORD ScrapeSfxInjectAddr = FootstepSfxInjectAddr + 0x83;
     jmpScrapeSfxReturnAddr = (void*)(ScrapeSfxInjectAddr + 0x06);
+    jmpFootstepSfxReturnAddr = (void*)(FootstepSfxInjectAddr + 0x07);
+
+    shPlaySoundDirNoStatus = (int(*)(int, float, float*))((BYTE*)(FootstepSfxInjectAddr + 0x80) + *(DWORD*)(FootstepSfxInjectAddr + 0x7C));
 
     Logging::Log() << "Patching Pyramid Head SFX...";
     WriteJMPtoMemory((BYTE*)ScrapeSfxInjectAddr, *ScrapeSfxASM, 0x06);
+    WriteJMPtoMemory((BYTE*)FootstepSfxInjectAddr, *FootstepSfxASM, 0x07);
 }
