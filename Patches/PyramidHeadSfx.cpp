@@ -28,7 +28,7 @@ int(*shPlaySoundDirNoStatus)(int sound_index, float volume, float* pos) = nullpt
 
 bool EnableGreatKnifeScrapeSfx(DWORD* enData)
 {
-    if (GetRoomID() != R_APT_W_STAIRCASE_N) return false;
+    if (GetRoomID() != R_APT_W_STAIRCASE_N) return true;
     
     const DWORD* scp = (DWORD*)*(enData + 8);
     const float yPos = *(float*)(scp + 8);
