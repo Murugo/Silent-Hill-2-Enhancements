@@ -17,6 +17,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 #include "Patches.h"
+#include "Common\Settings.h"
 #include "Common\Utils.h"
 #include "Logging\Logging.h"
 
@@ -67,8 +68,13 @@ bool EnableFootstepSfx(DWORD* enData, DWORD lastFrame)
         return false;
     }
 
-    const DWORD curFrame = *(enData + 5);
-    return (lastFrame < 0x7200 && curFrame >= 0x7200) || (lastFrame < 0x10500 && curFrame >= 0x10500);
+    DWORD curFrame = *(enData + 5);
+    if (curFrame < lastFrame) {
+        curFrame += 0x11940;
+    }
+    const DWORD frameFootL = static_cast<DWORD>(PyramidHeadSfxFootL);
+    const DWORD frameFootR = static_cast<DWORD>(PyramidHeadSfxFootR);
+    return (lastFrame < frameFootL && curFrame >= frameFootL) || (lastFrame < frameFootR && curFrame >= frameFootR);
 }
 
 __declspec(naked) void __stdcall FootstepSfxASM()

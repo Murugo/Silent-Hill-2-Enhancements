@@ -193,6 +193,8 @@
 	visit(NormalFontHeight, 30) \
 	visit(NormalFontWidth, 20) \
 	visit(PadNumber, 0) \
+	visit(PyramidHeadSfxFootL, 0xB1A0) \
+	visit(PyramidHeadSfxFootR, 0x2500) \
 	visit(RemoveForceFeedbackFilter, 1) \
 	visit(ReplaceButtonText, 1) \
 	visit(RestoreSearchCamMovement, 2) \
@@ -301,6 +303,8 @@
 	visit(NormalFontWidth) \
 	visit(OldManCoinFix) \
 	visit(PyramidHeadSfx) \
+	visit(PyramidHeadSfxFootL) \
+	visit(PyramidHeadSfxFootR) \
 	visit(QuickSaveCancelFix) \
 	visit(ResX) \
 	visit(ResY) \
