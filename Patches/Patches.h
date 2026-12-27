@@ -671,6 +671,7 @@ void PatchFireEscapeKey();
 void PatchFlashlightClockPush();
 void PatchFlashlightFlicker();
 void PatchFlashlightReflection();
+void PatchGraveyardCutsceneFix();
 void PatchWaterEnhancement();
 void PatchRainParticles();
 void PatchFMV();

@@ -85,6 +85,7 @@
 	visit(GameLoadFix, true) \
 	visit(GameLoadFlashFix, true) \
 	visit(GamepadControlsFix, true) \
+	visit(GraveyardCutsceneFix, true) \
 	visit(PuzzleAlignmentFixes, true) \
 	visit(HalogenLightFix, true) \
 	visit(HookDirect3D, true) \
@@ -217,6 +218,7 @@
 	visit(fog_layer2_complexity, 0.055f) \
 	visit(fog_layer2_density_add, 100.0f) \
 	visit(fog_layer2_density_mult, 1.4f) \
+	visit(graveyard_cutscene_actor_y_offs, 20.0f) \
 	visit(LimitPerFrameFPS, 59.997f) \
 	visit(water_spec_mult_apt_staircase, 0.035f) \
 	visit(water_spec_mult_cemetery, 0.1f) \
@@ -288,6 +290,8 @@
 	visit(fog_transparency_layer2) \
 	visit(FullscreenWndMode) \
 	visit(GameLoadFlashFix) \
+	visit(GraveyardCutsceneFix) \
+	visit(graveyard_cutscene_actor_y_offs) \
 	visit(HookDirect3D) \
 	visit(HookDirectInput) \
 	visit(HookDirectSound) \
