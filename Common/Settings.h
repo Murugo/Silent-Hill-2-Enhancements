@@ -85,7 +85,6 @@
 	visit(GameLoadFix, true) \
 	visit(GameLoadFlashFix, true) \
 	visit(GamepadControlsFix, true) \
-	visit(GraveyardCutsceneFix, true) \
 	visit(PuzzleAlignmentFixes, true) \
 	visit(HalogenLightFix, true) \
 	visit(HookDirect3D, true) \
@@ -290,7 +289,6 @@
 	visit(fog_transparency_layer2) \
 	visit(FullscreenWndMode) \
 	visit(GameLoadFlashFix) \
-	visit(GraveyardCutsceneFix) \
 	visit(graveyard_cutscene_actor_y_offs) \
 	visit(HookDirect3D) \
 	visit(HookDirectInput) \

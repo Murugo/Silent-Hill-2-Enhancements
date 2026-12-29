@@ -900,10 +900,7 @@ void DelayedStart()
 	}
 
 	// Adjust actor positions during graveyard cutscenes
-	if (GraveyardCutsceneFix)
-	{
-		PatchGraveyardCutsceneFix();
-	}
+	PatchGraveyardCutsceneFix();
 	
 	// Remove the "Now loading..." and "Press Return to continue." messages
 	if (DisableLoadingPressReturnMessages)
