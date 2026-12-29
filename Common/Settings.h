@@ -218,7 +218,7 @@
 	visit(fog_layer2_complexity, 0.055f) \
 	visit(fog_layer2_density_add, 100.0f) \
 	visit(fog_layer2_density_mult, 1.4f) \
-	visit(graveyard_cutscene_actor_y_offs, 20.0f) \
+	visit(graveyard_cutscene_actor_y_offs, 30.0f) \
 	visit(LimitPerFrameFPS, 59.997f) \
 	visit(water_spec_mult_apt_staircase, 0.035f) \
 	visit(water_spec_mult_cemetery, 0.1f) \
