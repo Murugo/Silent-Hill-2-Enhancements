@@ -91,7 +91,7 @@ bool EnableFootstepSfx(DWORD* enData, DWORD lastFrame)
 
     const DWORD* scp = (DWORD*)*(enData + 8);
     const float yPos = *(float*)(scp + 8);
-    if (yPos <= -1500.0f || yPos > -600.0f)
+    if (yPos <= -1500.0f || yPos > -475.0f)
     {
         return false;
     }
