@@ -147,7 +147,7 @@ bool CopyAddrRangeToSFXMap(UINT dstMapIndex, UINT srcAddrIndex, UINT count)
 {
 	if (dstMapIndex + count >= ARRAYSIZE(SFXAddrMap) || srcAddrIndex + count > IndexCount) return false;
 	
-	for (int i = 0; i < count; ++i)
+	for (UINT i = 0; i < count; ++i)
 	{
 		UpdateMemoryAddress((DWORD*)sfxAddr + dstMapIndex + i, NewSFXAddr + srcAddrIndex + i, sizeof(DWORD));
 	}
