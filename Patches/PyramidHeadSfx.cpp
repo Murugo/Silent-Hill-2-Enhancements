@@ -100,7 +100,8 @@ bool EnableFootstepSfx(DWORD* enData, DWORD lastFrame)
     }
 
     DWORD curFrame = *(enData + 5);
-    if (curFrame < lastFrame) {
+    if (curFrame < lastFrame)
+    {
         curFrame += 0x11940;
     }
     return (lastFrame < kFrameFootL && curFrame >= kFrameFootL) || (lastFrame < kFrameFootR && curFrame >= kFrameFootR);
@@ -133,8 +134,9 @@ __declspec(naked) void __stdcall FootstepSfxASM()
     }
 }
 
-// Silences knife scraping SFX and plays water footstep SFX when Pyramid Head enters the water in the
-// apartments stairwell.
+// Adjusts SFX for Pyramid Head after the first boss encounter in the apartments stairwell:
+// 1. Adds splash sounds for PH's walk animation while stepping in water.
+// 2. Swaps in alternate versions of the 6 random great knife scrape sounds while underwater (requires additional indices 417 - 422 in `sddata.bin`).
 void PatchPyramidHeadSfx()
 {
     constexpr BYTE SearchBytes[]{ 0x83, 0xC4, 0x04, 0x66, 0x85, 0xC0, 0xB9, 0xC0, 0x12, 0x00, 0x00 };

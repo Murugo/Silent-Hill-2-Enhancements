@@ -899,7 +899,7 @@ void DelayedStart()
 		PatchWaterMoveSpeed();
 	}
 
-	// Adjust Pyramid Head SFX in after first encounter in the apartments stairwell
+	// Adjust Pyramid Head SFX during first encounter in the apartments stairwell
 	if (PyramidHeadSfx)
 	{
 		PatchPyramidHeadSfx();
