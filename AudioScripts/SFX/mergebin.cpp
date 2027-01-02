@@ -87,15 +87,19 @@ int main(int argc, char** argv)
 		DWORD FileCounter = 0;
 
 		// Start loop
-		for (DWORD FileCounter = 0; FileCounter < 417; FileCounter++)
+		for (DWORD FileCounter = 0; FileCounter < 423; FileCounter++)
 		{
 			// Open file
 			sprintf_s(myPath, "%s%s", folder, GetFileName(FileCounter));
 			infile.open(myPath, ios::binary | ios::in | ios::ate);
 			if (!infile.is_open())
 			{
-				printf("error opening %s\n", myPath);
-				return 1;
+				if (FileCounter < 417)
+				{
+					printf("error opening %s\n", myPath);
+					return 1;
+				}
+				break;
 			}
 
 			// Get file size
