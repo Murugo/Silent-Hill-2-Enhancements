@@ -22,6 +22,9 @@
 #include "Logging\Logging.h"
 #include "SfxPatch.h"
 
+constexpr DWORD kFrameFootL = 0xB1A0;
+constexpr DWORD kFrameFootR = 0x2500;
+
 // Variables for ASM
 void* jmpScrapeSfxReturnAddr = nullptr;
 void* jmpFootstepSfxReturnAddr = nullptr;
@@ -100,9 +103,7 @@ bool EnableFootstepSfx(DWORD* enData, DWORD lastFrame)
     if (curFrame < lastFrame) {
         curFrame += 0x11940;
     }
-    const DWORD frameFootL = static_cast<DWORD>(PyramidHeadSfxFootL);
-    const DWORD frameFootR = static_cast<DWORD>(PyramidHeadSfxFootR);
-    return (lastFrame < frameFootL && curFrame >= frameFootL) || (lastFrame < frameFootR && curFrame >= frameFootR);
+    return (lastFrame < kFrameFootL && curFrame >= kFrameFootL) || (lastFrame < kFrameFootR && curFrame >= kFrameFootR);
 }
 
 __declspec(naked) void __stdcall FootstepSfxASM()
